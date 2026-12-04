@@ -1,6 +1,7 @@
 ﻿using Microsoft.ML;
 using Microsoft.ML.Data;
 
+
 var ml = new MLContext(seed: 1);
 IDataView data = ml.Data.LoadFromTextFile<BookText>(
     "book-descriptions.csv",

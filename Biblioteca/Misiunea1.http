@@ -71,3 +71,12 @@ POST {{host}}/api/v2/books/37/pitch
 
 ### Experimentul 3 
 GET {{host}}/api/v2/ask?q=Ce%20c%C4%83r%C8%9Bi%20de%20Liviu%20Rebreanu%20ave%C8%9Bi%20%C3%AEn%20bibliotec%C4%83%20%C8%99i%20sunt%20disponibile%3F
+
+### Recomandări pentru cititorul 5
+GET {{host}}/api/v2/readers/5/recommendations
+
+### Primele 3 recomandări
+GET {{host}}/api/v2/readers/5/recommendations?top=3
+
+### Recomandări pentru un cititor nou
+GET {{host}}/api/v2/readers/999/recommendations
