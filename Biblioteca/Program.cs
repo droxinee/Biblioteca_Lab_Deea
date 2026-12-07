@@ -34,53 +34,20 @@ builder.Services.AddPredictionEnginePool<BookText, GenrePrediction>()
         modelName: "GenreClassifier",
         filePath: "MLModels/GenreClassifier.zip",
         watchForChanges: true);
+
+builder.Services.AddGrpc();
+builder.Services.AddScoped<RecommendationService>();
+
 var app = builder.Build();
+
+app.MapGrpcService<RecommenderGrpcService>();
 app.MapGet("/api/v2/readers/{id:int}/recommendations",
-    async (int id, int? top, LibraryContext db,
-        PredictionEnginePool<BookRating, BookRatingPrediction> pool) =>
+    async (int id, int? top, RecommendationService service) =>
     {
-        var n = Math.Clamp(top ?? 5, 1, 20);
-
-        var rated = await db.Rating
-            .Where(r => r.ReaderId == id)
-            .Select(r => r.BookID).ToListAsync();
-
-        var candidates = await db.Book.AsNoTracking()
-            .Where(b => !rated.Contains(b.ID))
-            .Select(b => new { b.ID, b.Title }).ToListAsync();
-
-        var recs = candidates
-            .Select(b => new RecommendationDto(b.ID, b.Title,
-                pool.Predict("BookRecommender",
-                    new BookRating
-                    {
-                        UserId = id,
-                        BookId = b.ID
-                    }).Score, false))
-            .Where(r => !float.IsNaN(r.Score))
-            .OrderByDescending(r => r.Score)
-            .Take(n).ToList();
-        if (recs.Count == 0)
-        {
-            recs = await db.Rating
-                .Where(r => !rated.Contains(r.BookID))
-                .GroupBy(r => new { r.BookID, r.Book.Title })
-                .Where(g => g.Count() >= 10)
-                .OrderByDescending(g => g.Average(r => r.Stars))
-                .ThenBy(g => g.Key.BookID)
-                .Take(n)
-                .Select(g => new RecommendationDto(
-                    g.Key.BookID,
-                    g.Key.Title,
-                    (float)g.Average(r => r.Stars),
-                    true))
-                .ToListAsync();
-        }
-
+        var recs = await service.RecommendAsync(id, top ?? 5);
         return TypedResults.Ok(recs);
     })
-.WithTags("Recomandări");
-app.MapLibraryApi();
+    .WithTags("Recomandări"); app.MapLibraryApi();
 app.MapPost("/api/v2/books/{id:int}/pitch", async (int id, LibraryContext db, IChatClient ai) =>
 {
     var b = await db.Book.Include(x => x.Author).Include(x => x.Genre)
