@@ -42,6 +42,11 @@ builder.Services.AddMcpServer()
     .WithHttpTransport()
     .WithToolsFromAssembly();
 
+builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(
+    new OllamaApiClient(new Uri("http://localhost:11434"), "embeddinggemma"));
+
+builder.Services.AddSingleton<DocumentIndex>();
+
 var app = builder.Build();
 app.MapMcp("/mcp");
 
@@ -110,5 +115,13 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<LibraryContext>();
+    var index = app.Services.GetRequiredService<DocumentIndex>();
+
+    await index.BuildAsync(db, Path.Combine(
+        app.Environment.ContentRootPath, "Docs", "regulament.md"));
+}
 
 app.Run();
