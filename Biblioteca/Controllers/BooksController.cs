@@ -9,13 +9,16 @@ public class BooksController : Controller
 {
     private readonly LibraryContext _context;
     private readonly ILogger<BooksController> _logger;
+    private readonly DocumentIndex _index;
 
     public BooksController(
         LibraryContext context,
-        ILogger<BooksController> logger)
+        ILogger<BooksController> logger,
+        DocumentIndex index)
     {
         _context = context;
         _logger = logger;
+        _index = index;
     }
 
     // GET: BOOKS
@@ -108,12 +111,13 @@ public class BooksController : Controller
     // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create([Bind("ID,Title,Year,Price,Description,AuthorID,Author,GenreID,Genre,Orders,Publishers")] Book book)
+    public async Task<IActionResult> Create([Bind("ID,Title,Year,Price,Description,AuthorID,GenreID")] Book book)
     {
         if (ModelState.IsValid)
         {
             _context.Add(book);
             await _context.SaveChangesAsync();
+            await _index.IndexBookAsync(_context, book.ID);
             return RedirectToAction(nameof(Index));
         }
         LoadDropdowns(book.AuthorID, book.GenreID);
@@ -172,6 +176,7 @@ public class BooksController : Controller
         book.GenreID = vm.GenreID;
 
         await _context.SaveChangesAsync();
+        await _index.IndexBookAsync(_context, book.ID);
 
         return RedirectToAction(nameof(Index));
     }
@@ -197,7 +202,7 @@ public class BooksController : Controller
     // POST: BOOKS/Delete/5
     [HttpPost, ActionName("Delete")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> DeleteConfirmed(int? id)
+    public async Task<IActionResult> DeleteConfirmed(int id)
     {
         var book = await _context.Book.FindAsync(id);
         if (book != null)
@@ -206,6 +211,7 @@ public class BooksController : Controller
         }
 
         await _context.SaveChangesAsync();
+        await _index.RemoveBookAsync(id);
         return RedirectToAction(nameof(Index));
     }
 
