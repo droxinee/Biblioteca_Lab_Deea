@@ -1,0 +1,52 @@
+﻿@model AskViewModel
+@{
+    ViewData["Title"] = "Întreabă regulamentul";
+}
+
+<h1>Întreabă regulamentul</h1>
+
+<form asp-action="Index" method="post" class="mb-4">
+    <div class="mb-3">
+        <label asp-for="Question" class="form-label"></label>
+        <input asp-for="Question" class="form-control" placeholder="Ex: Câte cărți pot împrumuta simultan?" />
+    </div>
+    <button type="submit" class="btn btn-primary">Întreabă</button>
+</form>
+
+@if (Model.Answer is not null)
+{
+    <div class="card border-success mb-4">
+        <div class="card-header fw-bold">Răspuns</div>
+        <div class="card-body">
+            <p class="card-text" style="white-space: pre-line;">@Model.Answer</p>
+        </div>
+        <div class="card-footer text-muted small">Timp de răspuns: @Model.Milliseconds ms</div>
+    </div>
+
+    @if (Model.Sources.Count > 0)
+    {
+        <h5>Surse folosite</h5>
+        <table class="table table-sm table-bordered">
+            <thead>
+                <tr>
+                    <th>Nr.</th>
+                    <th>Secțiunea</th>
+                    <th>Scor</th>
+                    <th>Text</th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (int i = 0; i < Model.Sources.Count; i++)
+                {
+                    var s = Model.Sources[i];
+                    <tr>
+                        <td>[@(i + 1)]</td>
+                        <td>@s.Title</td>
+                        <td>@s.Score</td>
+                        <td>@s.Text</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

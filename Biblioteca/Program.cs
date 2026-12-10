@@ -47,7 +47,10 @@ builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(
 
 builder.Services.AddSingleton<DocumentIndex>();
 
-builder.Services.AddHttpClient();
+builder.Services.AddKeyedSingleton<IChatClient>("ollama",
+    new OllamaApiClient(new Uri("http://localhost:11434"), "llama3.2"));
+
+
 var app = builder.Build();
 app.MapMcp("/mcp");
 
