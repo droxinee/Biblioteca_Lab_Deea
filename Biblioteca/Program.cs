@@ -47,6 +47,7 @@ builder.Services.AddSingleton<IEmbeddingGenerator<string, Embedding<float>>>(
 
 builder.Services.AddSingleton<DocumentIndex>();
 
+builder.Services.AddHttpClient();
 var app = builder.Build();
 app.MapMcp("/mcp");
 

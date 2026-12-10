@@ -1,0 +1,51 @@
+﻿@{
+    ViewData["Title"] = "Întreabă regulamentul";
+    var fragmente = ViewBag.Fragmente as List<DocumentHit>;
+}
+
+<div class="container mt-4">
+    <h2>Întreabă regulamentul bibliotecii</h2>
+    <p class="text-muted">Pune o întrebare despre regulile de împrumut, program, taxe sau conduită în bibliotecă.</p>
+
+    <form asp-action="Index" method="post" class="mb-4">
+        @Html.AntiForgeryToken()
+        <div class="input-group">
+            <input type="text" name="intrebare" class="form-control" placeholder="Ex: Câte cărți pot împrumuta simultan?" value="@ViewBag.Intrebare" required />
+            <button type="submit" class="btn btn-primary">Întreabă</button>
+        </div>
+    </form>
+
+    @if (ViewBag.Eroare != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Eroare</div>
+    }
+
+    @if (ViewBag.Raspuns != null)
+    {
+        <div class="card border-success mb-4">
+            <div class="card-header bg-success text-white fw-bold">
+                Răspuns
+            </div>
+            <div class="card-body">
+                <p class="card-text" style="white-space: pre-line;">@ViewBag.Raspuns</p>
+            </div>
+        </div>
+    }
+
+    @if (fragmente != null && fragmente.Count > 0)
+    {
+        <h5>Fragmente consultate din regulament:</h5>
+        <div class="list-group">
+            @foreach (var f in fragmente)
+            {
+                <div class="list-group-item">
+                    <div class="d-flex w-100 justify-content-between">
+                        <h6 class="mb-1">@f.Title</h6>
+                        <small class="text-muted">Relevanță: @f.Score</small>
+                    </div>
+                    <p class="mb-1 small">@f.Text</p>
+                </div>
+            }
+        </div>
+    }
+</div>
