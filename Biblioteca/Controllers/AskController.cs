@@ -1,4 +1,5 @@
-﻿using System.Diagnostics;
+﻿using System.ComponentModel;
+using System.Diagnostics;
 using Biblioteca.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.AI;
@@ -7,7 +8,7 @@ namespace Biblioteca.Controllers;
 
 public class AskController(DocumentIndex index, [FromKeyedServices("ollama")] IChatClient chat) : Controller
 {
-    private const double MinScore = 0.0;   // o schimbi la PAS 3
+    private const double MinScore = 0.0;
 
     [HttpGet]
     public IActionResult Index() => View(new AskViewModel());
@@ -18,11 +19,47 @@ public class AskController(DocumentIndex index, [FromKeyedServices("ollama")] IC
         if (string.IsNullOrWhiteSpace(vm.Question)) return View(vm);
         var sw = Stopwatch.StartNew();
 
-        // 1 · Retrieval
-        vm.Sources = await index.SearchAsync(vm.Question, 3, "regulament", ct);
+        if (vm.Mode == "agentic")
+        {
+            var collectedSources = vm.Sources.ToList();
 
-        // A3 · prag de scor
+            [Description("Caută informații în regulamentul bibliotecii FSEGA.")]
+            async Task<string> CautaRegulament(
+                [Description("Întrebarea sau cuvintele cheie de căutat în regulament")] string query)
+            {
+                var hits = await index.SearchAsync(query, 3, "regulament", ct);
+                collectedSources.AddRange(hits);
+                return string.Join("\n\n", hits.Select((s, i) => $"[{i + 1}] {s.Title}: {s.Text}"));
+            }
+
+            IChatClient agentChat = new ChatClientBuilder(chat)
+                .UseFunctionInvocation()
+                .Build();
+
+            List<ChatMessage> messages =
+            [
+                new(ChatRole.System,
+                    "Ești asistentul Bibliotecii FSEGA. Răspunzi în limba română. " +
+                    "Folosește tool-ul CautaRegulament pentru a verifica regulile bibliotecii " +
+                    "și răspunde DOAR pe baza fragmentelor găsite. " +
+                    "Dacă regulamentul nu conține răspunsul, spune: „Regulamentul nu precizează.”"),
+                new(ChatRole.User, vm.Question)
+            ];
+
+            var options = new ChatOptions { Tools = [AIFunctionFactory.Create(CautaRegulament)] };
+            ChatResponse response = await agentChat.GetResponseAsync(messages, options, ct);
+
+            vm.Sources = collectedSources.DistinctBy(s => s.Title).ToList();
+            vm.Answer = response.Text;
+            vm.Milliseconds = sw.ElapsedMilliseconds;
+            return View(vm);
+        }
+
+        // Mod implicit: RAG Clasic (top-3)
+        vm.Mode = "clasic";
+        vm.Sources = await index.SearchAsync(vm.Question, 3, "regulament", ct);
         vm.Sources = vm.Sources.Where(s => s.Score >= MinScore).ToList();
+
         if (vm.Sources.Count == 0)
         {
             vm.Answer = "Regulamentul nu precizează. Întrebați personalul bibliotecii.";
@@ -30,11 +67,10 @@ public class AskController(DocumentIndex index, [FromKeyedServices("ollama")] IC
             return View(vm);
         }
 
-        // 2 · Augmentation
         var fragmente = string.Join("\n\n",
             vm.Sources.Select((s, i) => $"[{i + 1}] {s.Title}\n{s.Text}"));
 
-        List<ChatMessage> messages =
+        List<ChatMessage> classicMessages =
         [
             new(ChatRole.System,
                 "Ești asistentul Bibliotecii FSEGA. Răspunzi în limba română, " +
@@ -45,9 +81,8 @@ public class AskController(DocumentIndex index, [FromKeyedServices("ollama")] IC
             new(ChatRole.User, $"Fragmente:\n{fragmente}\n\nÎntrebare: {vm.Question}")
         ];
 
-        // 3 · Generation
-        ChatResponse response = await chat.GetResponseAsync(messages, cancellationToken: ct);
-        vm.Answer = response.Text;
+        ChatResponse classicResponse = await chat.GetResponseAsync(classicMessages, cancellationToken: ct);
+        vm.Answer = classicResponse.Text;
         vm.Milliseconds = sw.ElapsedMilliseconds;
         return View(vm);
     }

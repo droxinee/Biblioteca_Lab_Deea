@@ -7,6 +7,17 @@
 
 <form asp-action="Index" method="post" class="mb-4">
     <div class="mb-3">
+        <label class="form-label fw-bold">Mod de răspuns:</label>
+        <div class="btn-group" role="group">
+            <input type="radio" class="btn-check" name="Mode" id="modeClasic" value="clasic" checked="@(Model.Mode != "agentic")" />
+            <label class="btn btn-outline-primary" for="modeClasic">RAG Clasic (top-3 · implicit)</label>
+
+            <input type="radio" class="btn-check" name="Mode" id="modeAgentic" value="agentic" checked="@(Model.Mode == "agentic")" />
+            <label class="btn btn-outline-primary" for="modeAgentic">RAG Agentic</label>
+        </div>
+    </div>
+
+    <div class="mb-3">
         <label asp-for="Question" class="form-label"></label>
         <input asp-for="Question" class="form-control" placeholder="Ex: Câte cărți pot împrumuta simultan?" />
     </div>
@@ -16,7 +27,7 @@
 @if (Model.Answer is not null)
 {
     <div class="card border-success mb-4">
-        <div class="card-header fw-bold">Răspuns</div>
+        <div class="card-header fw-bold">Răspuns (@(Model.Mode == "agentic" ? "RAG Agentic" : "RAG Clasic"))</div>
         <div class="card-body">
             <p class="card-text" style="white-space: pre-line;">@Model.Answer</p>
         </div>
