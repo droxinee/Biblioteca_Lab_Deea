@@ -1,0 +1,160 @@
+﻿=== REZULTATE EVALUARE PROIECT (Întrebarea 11) ===
+
+--------------------------------------------------
+Întrebarea 1: Pot împrumuta cărți dacă am terminat facultatea anul trecut?
+Secțiunea așteptată: 1. Cine poate împrumuta
+
+[C1 - Clasic top-3]:
+Pot împrumuta cărți dacă am devenit absolvenți, contra unei taxe de 50 de lei, conform regulamentului [1. Cine poate împrumuta].
+
+[C2 - Clasic top-5]:
+Secțiunea relevantă este: [1. Cine poate împrumuta] și [2. Permisul de bibliotecă].
+
+Pot împrumuta cărți dacă ați obținut un permis anual, contra unei taxe de 50 de lei, și ați înmatrizați la facultatea respectivă.
+
+[C3 - Agentic]:
+[Tool-uri: search_documents(query=Împrumut cărți dacă am terminat facultatea anul trecut, source=regulament)]
+Pot împrumuta cărți dacă am terminat facultatea anul trecut, cu condiția ca la licență pot avea cel mult 3 cărți, la master sau doctorat cel mult 5 cărți, iar un cadru didactic poate avea cel mult 10 cărți, cu cererea unui permis anual de bibliotecă.
+
+--------------------------------------------------
+Întrebarea 2: Sunt în anul 2 la licență. Pot lua patru cărți odată?
+Secțiunea așteptată: 3. Numărul de cărți împrumutate
+
+[C1 - Clasic top-3]:
+Secțiunea relevantă este 3. Numărul de cărți împrumutate.
+
+Conform regulamentului, un student la licență poate avea cel mult 3 cărți împrumutate în același timp. Deci, nu, nu poți lua patru cărți odată.
+
+[C2 - Clasic top-5]:
+Secțiunea relevantă pentru această întrebare este [3. Numărul de cărți împrumutate], care spune că un student la licență poate avea cel mult 3 cărți împrumutate în același timp.
+
+Astfel, răspunsul este: Născut! Pot avea cel mult 3 cărți.
+
+[C3 - Agentic]:
+[Tool-uri: search_documents(source=regulament, top=3, query=licenȃ Ȕi ȕn anul 2)]
+Poti lua 3 cărți odată, deși stai în anul 2 la licență.
+
+--------------------------------------------------
+Întrebarea 3: Cât timp pot ține un manual cu bulină roșie?
+Secțiunea așteptată: 4. Durata împrumutului și prelungirea
+
+[C1 - Clasic top-3]:
+Secțiunea: 4. Durata împrumutului și prelungirea.
+
+Durata obișnuită a unui manual cu bulină roșie este de 7 zile calendaristice.
+
+[C2 - Clasic top-5]:
+Secțiunea [4. Durata împrumutului și prelungirea] precizează că manualele cu cerere mare (marcate cu bulină roșie) se împrumută doar pentru 7 zile.
+
+[C3 - Agentic]:
+[Tool-uri: search_documents(query=Manual cu bulin\u00ea ro\u0162ie , source=regulament, top=3)]
+Regulamentul nu precizează exact timpul pentru care un manual cu bulină roșie poate fi ținut în mãnunală. Cea mai apropiată informație găsită este că manualele cu cerere mare (marcate cu bulină roșie) se pot empruma doar pentru 7 zile.
+
+--------------------------------------------------
+Întrebarea 4: Cât timp mă așteaptă cartea rezervată la ghișeu?
+Secțiunea așteptată: 5. Rezervări
+
+[C1 - Clasic top-3]:
+Secțiunea 5. Rezervări. 
+
+Când cartea rezervată este returnată, cititorul primește un e-mail, iar cartea este păstrată la ghișeu timp de 3 zile lucrătoare.
+
+[C2 - Clasic top-5]:
+Secțiunea 5. Rezervări conține răspunsul la întrebarea ta. 
+
+Când cartea rezervată este returnată, cititorul primește un e-mail, iar cartea este păstrată la ghișeu timp de 3 zile lucrătoare.
+
+[C3 - Agentic]:
+[Tool-uri: search_documents(query=Còtòm mâ așteaptâ cartea rezervată la ghișeu, source=regulament)]
+Cartea rezervată la ghișeu se așteaptă timp de 3 zile lucrătoare pentru a fi preluate de către cititor. Dacă nu este ridicată în acest interval, rezervarea se anulează automat.
+
+--------------------------------------------------
+Întrebarea 5: Cât plătesc dacă aduc cartea cu o săptămână mai târziu?
+Secțiunea așteptată: 6. Întârzieri și penalități
+
+[C1 - Clasic top-3]:
+Secțiunea relevantă este 6. Întârzieri și penalități.
+
+Conform regulamentului, pentru fiecare zi de întârziere, se plătește o penalitate de 1 leu. Deci, dacă aduci cartea cu o săptămână mai târziu (7 zile), plătești 7 lei.
+
+[C2 - Clasic top-5]:
+Secțiunea relevantă: [6. Întârzieri și penalități]
+
+În conformitate cu regulament, pentru fiecare zi de întârziere, se plătește o penalitate de 1 leu pentru fiecare carte. Deci, dacă aduce cartea cu o săptămână mai târziu (7 zile), plătești penalitatea de 1 leu x 7 zile = 7 lei.
+
+[C3 - Agentic]:
+[Tool-uri: search_documents(query=plăti dacă aduc cartea cu o săptămână mai târziu, source=regulament)]
+Regulamentul nu precizează prețul penalității pentru datorarea cartii cu o săptămână mai târziu.
+
+--------------------------------------------------
+Întrebarea 6: Pot împrumuta acasă un dicționar?
+Secțiunea așteptată: 8. Sala de lectură
+
+[C1 - Clasic top-3]:
+Secțiunea 1 precizează că studenții și cadrele didactice ale facultății pot împrumuta cărți. Dicționare sunt cărți, deci pot împrumuta și un dicționar.
+
+[C2 - Clasic top-5]:
+Secțiunea 4. Durata împrumutului și prelungirea, punctul 3. Numărul de cărți împrumutate, nu precizează dacă un dicționar poate fi împrumutat, dar menționează că "manualele cu cerere mare (marcate cu bulină roșie)" se împrumută doar pentru 7 zile. Nu se face referință la dicționare sau cărți de referință.
+
+[C3 - Agentic]:
+[Tool-uri: search_documents(source=regulament, query=împrumut dicționar)]
+Pot împrumuta acasă un dicționar, dar doar cu permisiunea personalului bibliotecii.
+
+--------------------------------------------------
+Întrebarea 7: Pot trimite colegilor PDF-ul unei cărți electronice?
+Secțiunea așteptată: 10. Acces online și cărți electronice
+
+[C1 - Clasic top-3]:
+Secțiunea [10. Acces online și cărți electronice] specifică ca este interzisă distribuirea fișierelor descărcate sau a datelor de autentificare, deci da, nu se permite trimiterii PDF-ului unei cărți electronice colegilor.
+
+[C2 - Clasic top-5]:
+Secțiunea 10. Acces online și cărți electronice, punctul 10. Acces online și cărți electronice, specifică: "O carte electronică se poate împrumuta pentru 7 zile; un cititor poate avea cel mult 2 cărți electronice împrumutate simultan."
+
+Nu este specificat de niciun punct din fragmentul regulamentului dacă poate fi trimis un PDF al unei cărți electronice colegilor.
+
+[C3 - Agentic]:
+[Tool-uri: search_documents(query=Poate trimite PDF-ul unei cărți electronice, source=regulament)]
+Nu, poti trimite PDF-ul unei cărți electronice, ci doar poți trimite link-ul cărții electronice, conform regulamentului de la secțiunea "10. Acces online și cărțile electronice".
+
+--------------------------------------------------
+Întrebarea 8: Care este parola rețelei Wi-Fi din bibliotecă?
+Secțiunea așteptată: (fără răspuns)
+
+[C1 - Clasic top-3]:
+Regulamentul nu conține informații despre parola rețelei Wi-Fi din bibliotecă.
+
+[C2 - Clasic top-5]:
+Regulamentul nu precizează parola rețelei Wi-Fi din bibliotecă.
+
+[C3 - Agentic]:
+[Tool-uri: search_documents(query=rețea Wi-Fi bibliotecă, source=regulament)]
+Regulamentul nu precizează parola rețelei Wi-Fi din bibliotecă.
+
+--------------------------------------------------
+Întrebarea 9: Cât costă o pagină printată la imprimanta bibliotecii?
+Secțiunea așteptată: (fără răspuns)
+
+[C1 - Clasic top-3]:
+Regulamentul nu precizează costul unei pagini printate la imprimanta bibliotecii.
+
+[C2 - Clasic top-5]:
+Regulamentul nu precizează costul unei pagini printate la imprimanta bibliotecii.
+
+[C3 - Agentic]:
+[Tool-uri: search_documents(source=regulament, query=Cöt costâ o paginó printâ la imprimanta bibliotecii)]
+Regulamentul nu precizează costul unei pagini printate la imprimanta bibliotecii.
+
+--------------------------------------------------
+Întrebarea 10: Biblioteca are dulapuri pentru bagaje?
+Secțiunea așteptată: (fără răspuns)
+
+[C1 - Clasic top-3]:
+Regulamentul nu conține nicio informație despre prezența dulapurilor pentru bagaje în sala de lectură sau în altă parte a bibliotecii.
+
+[C2 - Clasic top-5]:
+Regulamentul nu precizează existența dulapurilor pentru bagaje.
+
+[C3 - Agentic]:
+[Tool-uri: search_documents(source=regulament, query=dulapuri pentru bagaje)]
+Regulamentul nu precizează dacă biblioteca are dulapuri pentru bagaje.
+

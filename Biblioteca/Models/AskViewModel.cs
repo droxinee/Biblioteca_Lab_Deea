@@ -6,7 +6,7 @@ public class AskViewModel
 {
     [Display(Name = "Întrebarea")]
     public string? Question { get; set; }
-    public string Mode { get; set; } = "clasic";   // <-- ADAUGĂ DOAR ACEASTĂ LINIE
+    public string Mode { get; set; } = "clasic";   
 
     public string? Answer { get; set; }
 

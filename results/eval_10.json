@@ -1,0 +1,52 @@
+[
+  {
+    "question": "Pot împrumuta cărți dacă am terminat facultatea anul trecut?",
+    "source": "regulament",
+    "expected": "1. Cine poate împrumuta"
+  },
+  {
+    "question": "Sunt în anul 2 la licență. Pot lua patru cărți odată?",
+    "source": "regulament",
+    "expected": "3. Numărul de cărți împrumutate"
+  },
+  {
+    "question": "Cât timp pot ține un manual cu bulină roșie?",
+    "source": "regulament",
+    "expected": "4. Durata împrumutului și prelungirea"
+  },
+  {
+    "question": "Cât timp mă așteaptă cartea rezervată la ghișeu?",
+    "source": "regulament",
+    "expected": "5. Rezervări"
+  },
+  {
+    "question": "Cât plătesc dacă aduc cartea cu o săptămână mai târziu?",
+    "source": "regulament",
+    "expected": "6. Întârzieri și penalități"
+  },
+  {
+    "question": "Pot împrumuta acasă un dicționar?",
+    "source": "regulament",
+    "expected": "8. Sala de lectură"
+  },
+  {
+    "question": "Pot trimite colegilor PDF-ul unei cărți electronice?",
+    "source": "regulament",
+    "expected": "10. Acces online și cărți electronice"
+  },
+  {
+    "question": "Care este parola rețelei Wi-Fi din bibliotecă?",
+    "source": "regulament",
+    "expected": "(fără răspuns)"
+  },
+  {
+    "question": "Cât costă o pagină printată la imprimanta bibliotecii?",
+    "source": "regulament",
+    "expected": "(fără răspuns)"
+  },
+  {
+    "question": "Biblioteca are dulapuri pentru bagaje?",
+    "source": "regulament",
+    "expected": "(fără răspuns)"
+  }
+]
